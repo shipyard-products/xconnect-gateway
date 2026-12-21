@@ -65,7 +65,7 @@ jobs:
           done
 
   test:
-    if: !(github.event_name == 'workflow_dispatch' && inputs.verify_vault_only)
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.verify_vault_only) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -77,7 +77,7 @@ jobs:
       - run: bash -n scripts/setup-xconnect-gateway.sh scripts/install-xconnect-gateway.sh
       - run: go build ./cmd/xconnect-gateway
   container:
-    if: !(github.event_name == 'workflow_dispatch' && inputs.verify_vault_only)
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.verify_vault_only) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -90,7 +90,7 @@ jobs:
             wg show xconnect-ci
           '
   release:
-    if: !(github.event_name == 'workflow_dispatch' && inputs.verify_vault_only) && startsWith(github.ref, 'refs/tags/v')
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.verify_vault_only) }} && startsWith(github.ref, 'refs/tags/v')
     needs: test
     runs-on: ubuntu-latest
     permissions:
