@@ -90,7 +90,7 @@ jobs:
             wg show xconnect-ci
           '
   release:
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.verify_vault_only) }} && startsWith(github.ref, 'refs/tags/v')
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.verify_vault_only) && startsWith(github.ref, 'refs/tags/v') }}
     needs: test
     runs-on: ubuntu-latest
     permissions:
