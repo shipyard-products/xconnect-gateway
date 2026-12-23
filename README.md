@@ -153,3 +153,9 @@ reliably refresh `last_seen_at` without flapping between `recent_ack` and `stale
 The invitation is one-time sensitive data. Do not pass it as a GitHub Actions input or print it in logs.
 
 For Docker Compose on Linux, see [container deployment](docs/container-deployment.md).
+
+## License
+
+`LicenseRef-MITNC-1.0`
+
+- Supplemental addendum: [LICENSE-MITNC-1.0](LICENSE-MITNC-1.0) (NO CLAUDE License / `MITNC-1.0`, referencing <https://github.com/the-shop/mitnc>; applies to Shipyard Products original works and modifications only while preserving upstream/third-party notices).
